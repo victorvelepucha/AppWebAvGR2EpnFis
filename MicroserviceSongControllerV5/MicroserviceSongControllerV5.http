@@ -1,0 +1,32 @@
+@HostAddress = http://localhost:5281
+
+### Get all songs
+GET {{HostAddress}}/api/Song
+Accept: application/json
+
+### Get a song by ID
+GET {{HostAddress}}/api/Song/1
+Accept: application/json
+
+### Create a song
+POST {{HostAddress}}/api/Song
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody",
+  "songPath": "/music/queen/bohemian-rhapsody.mp3",
+  "plays": 0
+}
+
+### Update a song
+PUT {{HostAddress}}/api/Song/1
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody (Remastered)",
+  "songPath": "/music/queen/bohemian-rhapsody-remastered.mp3",
+  "plays": 150
+}
+
+### Delete a song
+DELETE {{HostAddress}}/api/Song/1
